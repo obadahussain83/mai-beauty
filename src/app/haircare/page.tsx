@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 import { publicStore } from "@/lib/store-db";
 import { CategoryPage } from "@/components/site/CategoryStory";
 
-export default function Page() {
-  const data=publicStore();
+export default async function Page() {
+  const data=await publicStore();
   return <CategoryPage slug="haircare" category={data.categories.find(c=>c.slug==="haircare")!} products={data.products.filter(p=>p.category==="haircare")} />;
 }

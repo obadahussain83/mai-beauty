@@ -55,5 +55,5 @@ export const swatchClass: Record<Swatch, string> = {
 };
 
 export function formatPrice(value: number) {
-  return `$${value.toFixed(2)}`;
+  return `₪${value.toFixed(2)}`;
 }

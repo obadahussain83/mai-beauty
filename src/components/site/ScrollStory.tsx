@@ -1,4 +1,7 @@
 "use client";
+import {Tr,useLanguage} from "@/components/site/Language";
+import {arabicStory} from "@/data/arabic-story";
+
 
 import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
@@ -85,7 +88,7 @@ export function ScrollStory() {
       ref={root}
       aria-label="The MAI ritual"
       // -mt = sticky header height (announcement bar + h-18 row), so the stage fills the screen from the top
-      className="relative -mt-[6.6rem] h-[420svh] bg-nude"
+      dir="ltr" className="relative -mt-[6.6rem] h-[420svh] bg-nude"
       style={initialVars}
     >
       <div className="sticky top-0 h-svh overflow-hidden">
@@ -181,7 +184,7 @@ export function ScrollStory() {
           style={{ opacity: chapter === 0 ? 1 : 0 }}
         >
           <p className="container-page text-[11px] uppercase tracking-[0.3em] text-cocoa/60">
-            0{chapter + 1} / {chapters[chapter]}
+            0{chapter + 1} / <Tr value={chapters[chapter]}/>
           </p>
         </div>
         <div
@@ -189,9 +192,8 @@ export function ScrollStory() {
           className="absolute left-5 top-1/2 hidden -translate-y-1/2 items-center gap-3 transition-opacity duration-500 md:flex"
           style={{ opacity: chapter === 0 ? 0 : 1 }}
         >
-          <span className="h-6 w-0.5 bg-cocoa/70" />
           <span className="text-[10px] uppercase tracking-[0.35em] text-cocoa/70 [writing-mode:vertical-rl]">
-            Below the surface
+            <Tr value={"Below the surface"}/>
           </span>
         </div>
         {/* scroll hint only on the opening scene */}
@@ -202,7 +204,7 @@ export function ScrollStory() {
         >
           <div className="container-page flex items-center justify-between py-6 text-[11px] uppercase tracking-[0.3em] text-cocoa/70">
             <span className="flex items-center gap-3">
-              <span className="h-px w-8 bg-cocoa/60" /> Scroll to discover
+              <Tr value={"Scroll to discover"}/>
             </span>
             <span className="tabular-nums">
               {chapter + 1} / {chapters.length}
@@ -231,13 +233,15 @@ export function StoryText({
   align?: "left" | "right";
   as?: "h1" | "h2";
 }) {
+  const {language}=useLanguage();
+  const localizedLines=language==="ar"?arabicStory[eyebrow]??lines:lines;
   return (
     <div
       className={cn("absolute w-full", className)}
       style={{ opacity: `var(${v})`, translate: `0 calc((1 - var(${v})) * 24px)` }}
     >
       <div className={cn("container-page", align === "right" && "flex md:justify-end")}>
-        <div className="relative isolate max-w-xs md:max-w-sm">
+        <div className="story-copy relative isolate max-w-xs md:max-w-sm">
           {/* soft light wash so the text stays readable over the skin and cell scenes */}
           {align === "right" && (
             <div
@@ -245,15 +249,15 @@ export function StoryText({
               className="absolute -inset-x-14 -inset-y-10 -z-10 rounded-[50%] bg-[#f7e8e1]/80 blur-3xl"
             />
           )}
-          <p className="text-[11px] uppercase tracking-[0.3em] text-cocoa/70">{eyebrow}</p>
+          <p className="story-kicker text-[11px] uppercase tracking-[0.3em] text-cocoa/70"><Tr value={eyebrow}/></p>
           <Tag className="mt-5 story-title text-[2.75rem] md:text-6xl xl:text-7xl">
-            {lines.map((l, i) => (
-              <span key={l} className={cn("block", align === "left" && i > 0 && "text-taupe")}>
-                {l}
+            {localizedLines.map((l, i) => (
+              <span key={l} className={cn("block", (language==="ar"||align === "left") && i > 0 && "text-taupe")}>
+                {language==="ar"&&arabicStory[eyebrow]?l:<Tr value={l}/>}
               </span>
             ))}
           </Tag>
-          <p className="mt-5 max-w-[14rem] text-sm leading-relaxed text-cocoa/75">{text}</p>
+          <p className="story-description mt-5 max-w-[14rem] text-sm leading-relaxed text-cocoa/75"><Tr value={text}/></p>
         </div>
       </div>
     </div>
@@ -530,15 +534,15 @@ export function DetailsSlider() {
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <p className="text-[11px] uppercase tracking-[0.3em] text-cocoa/70">
-                Three perspectives / One ritual
+                <Tr value={"Three perspectives / One ritual"}/>
               </p>
               <h2 className="mt-4 story-title text-5xl md:text-6xl xl:text-7xl">
-                Slide into
-                <span className="block text-taupe">the details.</span>
+                <Tr value={"Slide into"}/>
+                <span className="block text-taupe"><Tr value={"the details."}/></span>
               </h2>
             </div>
             <p className="max-w-[14rem] text-sm leading-relaxed text-cocoa/75">
-              Choose a chapter. Make room for a closer look.
+              <Tr value={"Choose a chapter. Make room for a closer look."}/>
             </p>
           </div>
 
@@ -567,7 +571,7 @@ export function DetailsSlider() {
                     className="absolute bottom-5 left-4 rotate-180 font-grotesk text-2xl tracking-tight [writing-mode:vertical-rl]"
                     style={{ opacity: 1 - label }}
                   >
-                    {d.title}
+                    <Tr value={d.title}/>
                   </span>
                   <span
                     className="absolute inset-x-6 bottom-6"
@@ -575,9 +579,9 @@ export function DetailsSlider() {
                   >
                     <span className="block text-[11px] tracking-[0.3em]">0{i + 1}</span>
                     <span className="mt-2 block font-grotesk text-3xl tracking-tight md:text-4xl">
-                      {d.title}
+                      <Tr value={d.title}/>
                     </span>
-                    <span className="mt-1 block text-xs text-white/85">{d.text}</span>
+                    <span className="mt-1 block text-xs text-white/85"><Tr value={d.text}/></span>
                   </span>
                 </button>
               );
@@ -647,22 +651,21 @@ export function StoryOutro() {
     <section className="bg-blush/40 py-20 md:py-28">
       <div className="container-page grid items-end gap-8 md:grid-cols-[1fr_auto]">
         <div>
-          <p className="text-[11px] uppercase tracking-[0.3em] text-cocoa/70">Inside the atelier</p>
+          <p className="text-[11px] uppercase tracking-[0.3em] text-cocoa/70"><Tr value={"Inside the atelier"}/></p>
           <h2 className="mt-5 story-title text-5xl md:text-8xl">
-            Beauty above.
-            <span className="block text-taupe">A world beneath.</span>
+            <Tr value={"Beauty above."}/>
+            <span className="block text-taupe"><Tr value={"A world beneath."}/></span>
           </h2>
         </div>
         <div className="max-w-xs">
           <p className="text-sm leading-relaxed text-cocoa/75">
-            From a single drop to the skin&apos;s outer layer — formulas made to work where it
-            matters.
+            <Tr value={"From a single drop to the skin's outer layer — formulas made to work where it matters."}/>
           </p>
           <Link scroll={false}
             href="/skincare"
             className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-cocoa hover:text-primary"
           >
-            Shop the ritual <ArrowRight className="size-4" />
+            <Tr value={"Shop the ritual"}/> <ArrowRight className="size-4" />
           </Link>
         </div>
       </div>

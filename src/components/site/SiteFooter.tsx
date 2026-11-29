@@ -1,4 +1,6 @@
 "use client";
+import {Tr,useLanguage} from "@/components/site/Language";
+
 
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -13,6 +15,8 @@ const shop = [
 ] as const;
 
 export function SiteFooter() {
+ const {t}=useLanguage();
+
   return (
     <footer className="mt-28 bg-ink text-white/80">
       <div className="container-page grid gap-12 py-16 md:grid-cols-[1.6fr_1fr_1fr]">
@@ -21,7 +25,7 @@ export function SiteFooter() {
             <Logo invert />
           </Link>
           <p className="mt-6 max-w-sm font-display text-2xl leading-snug text-white">
-            Join the glow list — new launches, rituals and members-only offers.
+            <Tr value={"Join the glow list — new launches, rituals and members-only offers."}/>
           </p>
           {/* shortcut: no backend yet, form only prevents reload; wire to an email provider later */}
           <form
@@ -29,18 +33,18 @@ export function SiteFooter() {
             onSubmit={(e) => e.preventDefault()}
           >
             <label htmlFor="footer-email" className="sr-only">
-              Email address
+              <Tr value={"Email address"}/>
             </label>
             <input
               id="footer-email"
               type="email"
               required
-              placeholder="Your email"
+              placeholder={t("Your email")}
               className="min-w-0 flex-1 bg-transparent px-4 text-sm text-white outline-none placeholder:text-white/50"
             />
             <button
               type="submit"
-              aria-label="Subscribe"
+              aria-label={t("Subscribe")}
               className="grid size-10 shrink-0 place-items-center rounded-full bg-white text-ink transition-colors hover:bg-rose"
             >
               <ArrowRight className="size-4" />
@@ -49,12 +53,12 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <p className="text-xs font-medium uppercase tracking-[0.22em] text-rose">Shop</p>
+          <p className="text-xs font-medium uppercase tracking-[0.22em] text-rose"><Tr value={"Shop"}/></p>
           <ul className="mt-5 space-y-3 text-sm">
             {shop.map((s) => (
               <li key={s.to}>
                 <Link scroll={false} href={s.to} className="transition-colors hover:text-white">
-                  {s.label}
+                  <Tr value={s.label}/>
                 </Link>
               </li>
             ))}
@@ -62,23 +66,23 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <p className="text-xs font-medium uppercase tracking-[0.22em] text-rose">Care</p>
+          <p className="text-xs font-medium uppercase tracking-[0.22em] text-rose"><Tr value={"Care"}/></p>
           <ul className="mt-5 space-y-3 text-sm">
             <li>
               <Link scroll={false} href="/consultation" className="transition-colors hover:text-white">
-                Beauty consultation
+                <Tr value={"Beauty consultation"}/>
               </Link>
             </li>
-            <li><Link scroll={false} href="/login" className="transition-colors hover:text-white">My account</Link></li>
-            <li className="text-white/50">Shipping & returns</li>
-            <li className="text-white/50">Contact us</li>
+            <li><Link scroll={false} href="/login" className="transition-colors hover:text-white"><Tr value={"My account"}/></Link></li>
+            <li className="text-white/50"><Tr value={"Shipping & returns"}/></li>
+            <li className="text-white/50"><Tr value={"Contact us"}/></li>
           </ul>
         </div>
       </div>
       <div className="border-t border-white/10">
         <div className="container-page flex flex-wrap items-center justify-between gap-3 py-6 text-xs tracking-wide text-white/50">
-          <p>© {new Date().getFullYear()} MAI BEAUTY. All rights reserved.</p>
-          <p>Cruelty-free · Secure checkout · Ships worldwide</p>
+          <p>© {new Date().getFullYear()} <Tr value={"MAI BEAUTY. All rights reserved."}/></p>
+          <p><Tr value={"Cruelty-free · Secure checkout · Ships worldwide"}/></p>
         </div>
       </div>
     </footer>

@@ -1,20 +1,18 @@
 # MAI BEAUTY — Next.js
 
-Beauty storefront and admin dashboard using the Next.js App Router, TypeScript and Tailwind CSS.
+Beauty storefront and administration with Next.js, Supabase PostgreSQL and Supabase Auth. Arabic/English UI and ILS pricing.
 
-## Local development
+## Setup
 
-Requires Node.js 22.13 or newer (uses built-in SQLite).
+1. Run `npm ci` with Node.js 22.
+2. Configure `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in `.env.local` using the existing Supabase project.
+3. Run `npx next dev -p 3012`.
+4. Sign in at `/login`. Administrators are granted access through the database's private admin membership table and land on `/account`.
 
-1. Run `npm ci`.
-2. Run `npm run setup:admin` once and save the generated local admin password securely.
-3. Run `npm run dev`.
-4. Open http://localhost:3000 and visit /admin to manage the store.
+The existing Supabase schema and catalog seed must be installed before running the app. Local SQLite is no longer used by the application. Keep the old local database as a backup.
 
-The local database is created automatically in .store-data. It starts with sample products and zero inventory. The database, environment secrets, build output and dependencies are excluded from Git.
+## Deploy
 
-Run `npm run build` for a production build and `npm start` to serve it locally.
+Set both Supabase environment variables in Vercel (Production and Preview as needed). Configure the Supabase Auth Site URL and allowed callback URLs for the deployment. Run `npm run build` to verify the production build.
 
-## Current scope
-
-The dashboard supports products, prices, stock, existing categories and selected storefront settings. Customer authentication, orders, payments and shipping are not implemented. Supabase integration is planned, not connected. The local administrator setup is intended for local development; production requires secure deployment, persistent database storage, and hardened authentication.
+Customer authentication and product management are implemented; checkout, order creation, payment and shipping workflows are not complete. Product management requires an authenticated administrator and RLS policies. Full authenticated write testing is required before commercial launch.

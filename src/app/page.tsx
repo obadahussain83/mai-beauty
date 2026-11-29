@@ -1,3 +1,4 @@
+import {Tr} from "@/components/site/Language";
 import type { Metadata } from "next";
 export const metadata: Metadata = {
   "title": "MAI BEAUTY — Your Glow Starts Here",
@@ -31,8 +32,8 @@ import type { Category, Product } from "@/data/catalog";
 import { publicStore } from "@/lib/store-db";
 import type { StoreSettings } from "@/data/store-types";
 
-export default function Home() {
-  const {products,categories,settings}=publicStore();
+export default async function Home() {
+  const {products,categories,settings}=await publicStore();
   return (
     <>
       <ScrollStory />
@@ -47,7 +48,7 @@ export default function Home() {
 }
 
 const perks = [
-  { icon: Truck, title: "Free worldwide shipping", text: "On orders over $50" },
+  { icon: Truck, title: "Free worldwide shipping", text: "On orders over ₪50" },
   { icon: RotateCcw, title: "30-day returns", text: "Free and easy" },
   { icon: ShieldCheck, title: "Secure checkout", text: "Encrypted payments" },
   { icon: Leaf, title: "Clean & cruelty-free", text: "Never tested on animals" },
@@ -63,8 +64,8 @@ function Perks() {
               <Icon className="size-5" />
             </span>
             <span className="min-w-0">
-              <span className="block text-sm font-medium text-ink">{title}</span>
-              <span className="block text-xs text-muted-foreground">{text}</span>
+              <span className="block text-sm font-medium text-ink"><Tr value={title}/></span>
+              <span className="block text-xs text-muted-foreground"><Tr value={text}/></span>
             </span>
           </li>
         ))}
@@ -85,8 +86,8 @@ function SectionHeading({
   return (
     <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
       <div className="min-w-0">
-        <p className="eyebrow">{eyebrow}</p>
-        <h2 className="mt-2 text-4xl text-ink md:text-5xl">{title}</h2>
+        <p className="eyebrow"><Tr value={eyebrow}/></p>
+        <h2 className="mt-2 text-4xl text-ink md:text-5xl"><Tr value={title}/></h2>
       </div>
       {action}
     </div>
@@ -117,7 +118,7 @@ function Featured({products,settings}:{products:Product[];settings:StoreSettings
             href="/skincare"
             className="inline-flex items-center gap-2 text-sm font-medium uppercase tracking-[0.14em] text-ink hover:text-primary"
           >
-            Shop all <ArrowRight className="size-4" />
+            <Tr value={"Shop all"}/> <ArrowRight className="size-4" />
           </Link>
         }
       />
@@ -137,11 +138,11 @@ function ConsultationBanner({settings}:{settings:StoreSettings}) {
         <div className="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_auto]">
           <div className="min-w-0">
             <p className="eyebrow flex items-center gap-2">
-              <Sparkles className="size-3.5" /> Free beauty advice
+              <Sparkles className="size-3.5" /> <Tr value={"Free beauty advice"}/>
             </p>
-            <h2 className="mt-3 text-4xl md:text-5xl">{settings.consultationTitle}</h2>
+            <h2 className="mt-3 text-4xl md:text-5xl"><Tr value={settings.consultationTitle}/></h2>
             <p className="mt-4 max-w-lg text-muted-foreground">
-              {settings.consultationText}
+              <Tr value={settings.consultationText}/>
             </p>
           </div>
           <Button
@@ -151,7 +152,7 @@ function ConsultationBanner({settings}:{settings:StoreSettings}) {
             className="justify-self-start md:justify-self-end"
           >
             <Link scroll={false} href="/consultation">
-              <MessageCircleHeart /> Start a consultation
+              <MessageCircleHeart /> <Tr value={"Start a consultation"}/>
             </Link>
           </Button>
         </div>

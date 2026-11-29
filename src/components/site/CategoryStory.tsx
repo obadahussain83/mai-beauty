@@ -1,4 +1,6 @@
 "use client";
+import {Tr} from "@/components/site/Language";
+
 
 import { useLayoutEffect, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
@@ -95,7 +97,7 @@ function CategoryStory({
       ref={root}
       aria-label={label}
       // -mt = sticky header height, so the stage fills the screen from the top (same as the home hero)
-      className="relative -mt-[6.6rem] h-[380svh]"
+      dir="ltr" className="relative -mt-[6.6rem] h-[380svh]"
       style={{ background: bg, ...(sceneVars(0, n) as CSSProperties) }}
     >
       <div className="sticky top-0 h-svh overflow-hidden">
@@ -152,7 +154,7 @@ function CategoryStory({
         >
           <div className="container-page flex items-center justify-between py-6 text-[11px] uppercase tracking-[0.3em] text-cocoa/70">
             <span className="flex items-center gap-3">
-              <span className="h-px w-8 bg-cocoa/60" /> Scroll to discover
+              <Tr value={"Scroll to discover"}/>
             </span>
             <span className="tabular-nums">
               {chapter + 1} / {n}
@@ -772,10 +774,10 @@ export function CategoryPage({ slug, category, products }: { slug: CategorySlug;
         product={story.product}
       />
       <section className="container-page pt-20">
-        <p className="text-[11px] uppercase tracking-[0.3em] text-cocoa/70">The collection</p>
+        <p className="text-[11px] uppercase tracking-[0.3em] text-cocoa/70"><Tr value={"The collection"}/></p>
         <h2 className="story-title mt-4 text-5xl md:text-6xl">
-          {category.name}
-          <span className="block text-taupe">{category.blurb}.</span>
+          <Tr value={category.name}/>
+          <span className="block text-taupe"><Tr value={category.blurb}/></span>
         </h2>
         <div className="mt-10 grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-4">
           {products.map((p) => (
