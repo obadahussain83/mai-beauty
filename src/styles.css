@@ -1,0 +1,201 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * MAI BEAUTY design system — soft pink, feminine, minimal.
+ * Brand palette:
+ *   background #FFF7FA · baby pink #FBE3EC · soft pink #F7DCE5 · dusty rose #DCA5B8
+ *   buttons #B77B91 · text #49353E · white #FFFFFF
+ */
+
+@theme inline {
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --font-sans: "Jost", "Helvetica Neue", Arial, sans-serif;
+  --font-grotesk: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --font-script: "Pinyon Script", "Snell Roundhand", cursive;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-deep: var(--primary-deep);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-blush: var(--blush);
+  --color-petal: var(--petal);
+  --color-rose: var(--rose);
+  --color-ink: var(--ink);
+  --color-nude: var(--nude);
+  --color-taupe: var(--taupe);
+  --color-cocoa: var(--cocoa);
+  --color-swatch-1: var(--swatch-1);
+  --color-swatch-2: var(--swatch-2);
+  --color-swatch-3: var(--swatch-3);
+  --color-swatch-4: var(--swatch-4);
+  --color-swatch-5: var(--swatch-5);
+  --color-swatch-6: var(--swatch-6);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --shadow-soft: var(--shadow-soft-value);
+  --shadow-lift: var(--shadow-lift-value);
+}
+
+:root {
+  --radius: 1rem;
+
+  /* Brand */
+  --background: oklch(0.983 0.009 352.4); /* #FFF7FA */
+  --foreground: oklch(0.355 0.032 350.1); /* #49353E */
+  --blush: oklch(0.938 0.029 352.9); /* #FBE3EC baby pink */
+  --petal: oklch(0.919 0.032 355.6); /* #F7DCE5 soft pink */
+  --rose: oklch(0.779 0.069 356.3); /* #DCA5B8 dusty rose */
+  --primary: oklch(0.651 0.08 355.9); /* #B77B91 buttons */
+  --primary-deep: oklch(0.572 0.08 356.6);
+  --primary-foreground: oklch(1 0 0);
+  --ink: oklch(0.24 0.025 350); /* deep plum-black for premium contrast */
+  --nude: oklch(0.94 0.018 40); /* warm skin-tone canvas for the story */
+  --taupe: oklch(0.58 0.035 55); /* #8b7566 warm taupe, matches the reference */
+  --cocoa: oklch(0.31 0.017 40); /* #3b302c warm near-black for story text */
+
+  /* Pastel product placeholders */
+  --swatch-1: oklch(0.938 0.029 352.9);
+  --swatch-2: oklch(0.93 0.03 20);
+  --swatch-3: oklch(0.94 0.025 330);
+  --swatch-4: oklch(0.95 0.025 60);
+  --swatch-5: oklch(0.93 0.03 300);
+  --swatch-6: oklch(0.95 0.02 150);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.355 0.032 350.1);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.355 0.032 350.1);
+  --secondary: oklch(0.938 0.029 352.9);
+  --secondary-foreground: oklch(0.355 0.032 350.1);
+  --muted: oklch(0.955 0.018 352.9);
+  --muted-foreground: oklch(0.52 0.035 350);
+  --accent: oklch(0.919 0.032 355.6);
+  --accent-foreground: oklch(0.355 0.032 350.1);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.9 0.03 355);
+  --input: oklch(0.9 0.03 355);
+  --ring: oklch(0.779 0.069 356.3);
+
+  --shadow-soft-value: 0 8px 24px -12px color-mix(in oklab, var(--primary) 35%, transparent);
+  --shadow-lift-value: 0 18px 40px -18px color-mix(in oklab, var(--primary) 45%, transparent);
+
+  --chart-1: oklch(0.651 0.08 355.9);
+  --chart-2: oklch(0.779 0.069 356.3);
+  --chart-3: oklch(0.572 0.08 356.6);
+  --chart-4: oklch(0.919 0.032 355.6);
+  --chart-5: oklch(0.355 0.032 350.1);
+  --sidebar: oklch(0.983 0.009 352.4);
+  --sidebar-foreground: oklch(0.355 0.032 350.1);
+  --sidebar-primary: oklch(0.651 0.08 355.9);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.938 0.029 352.9);
+  --sidebar-accent-foreground: oklch(0.355 0.032 350.1);
+  --sidebar-border: oklch(0.9 0.03 355);
+  --sidebar-ring: oklch(0.779 0.069 356.3);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+/* Fine skin-pore texture for the scroll story */
+@utility bg-skin {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.3 0 0 0 0 0.25 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Story headings: Helvetica-like grotesk, regular weight, tight like the reference */
+@utility story-title {
+  font-family: var(--font-grotesk);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  color: var(--cocoa);
+}
